@@ -72,6 +72,11 @@ footer{border-top:1px solid var(--line);padding-block:20px calc(20px + env(safe-
 .join .go .wa-ic{width:20px;height:20px}
 .foot-wa{display:inline-flex;align-items:center;gap:5px;vertical-align:bottom}
 footer a{color:var(--muted)}
+.packs-head{display:flex;flex-direction:column;gap:6px;padding-top:8px;margin-bottom:16px}
+.packs-head h2{font-size:clamp(22px,3vw,28px);letter-spacing:-.01em}
+.packs-head p{color:var(--muted)}
+.packs{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.packs .card h3{font-size:clamp(19px,2.6vw,22px)}
 </style>
 
 <header class="top"><div class="wrap">
@@ -113,6 +118,23 @@ footer a{color:var(--muted)}
       <ul class="facts"><li>6 modules · about 4½ hours</li><li>48 lesson slides</li><li>28 prompts</li><li>Capstone portfolio review</li></ul>
       <a class="go" href="gen-ai-product-management/">Open course <span aria-hidden="true">→</span></a>
     </article>
+  </section>
+
+  <section id="prompt-packs" aria-labelledby="packs-title">
+    <div class="packs-head">
+      <span class="eyebrow">Prompt packs</span>
+      <h2 id="packs-title">Ready-to-use prompts for real projects</h2>
+      <p>Short, step-by-step prompt sets you can copy into any AI assistant and use straight away, alongside the courses.</p>
+    </div>
+    <div class="grid packs">
+      <article class="card">
+        <div class="step"><span class="num">10 prompts</span><span class="eyebrow">No code needed</span></div>
+        <h3>Build a website with AI: from idea to launch</h3>
+        <p class="more">Plan, design, write, build, test and launch a complete website with an AI assistant, one prompt per stage.</p>
+        <ul class="facts"><li>Plan to launch</li><li>Works with Claude or ChatGPT</li><li>Copy or download</li></ul>
+        <a class="go" href="prompt-packs/build-a-website/">Open prompt pack <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
   </section>
 
   <section class="join" aria-label="Community">

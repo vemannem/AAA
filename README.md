@@ -10,6 +10,7 @@ Self-paced, week-by-week AI courses. Every lesson has a diagram, a runnable demo
 | `/gen-ai-fundamentals/` | Gen AI Fundamentals: how LLMs work inside, from tokens and attention to agents and agent frameworks. Capstone: ResearchMate | 14 weeks (week 0 to 13) |
 | `/shipgrade-ai/` | ShipGrade AI: taking AI from a notebook demo to a production-grade system. Capstone: HelpDesk Pilot | 6 weeks |
 | `/gen-ai-product-management/` | Generative AI in Product Management: AI-assisted product decisions for PMs and product owners, with a worked business case, LMS prototype, practice labs, 28 prompts and spoken trainer notes. Capstone: portfolio review | 6 modules (about 4½ hours) |
+| `/prompt-packs/build-a-website/` | Prompt pack: Build a website with AI, 10 prompts from idea to launch, listed on the home page under Prompt packs (with a Markdown download) | 10 prompts |
 
 ## Repository layout
 
@@ -20,10 +21,14 @@ shipgrade-ai/index.html         ShipGrade AI (single self-contained page, edit i
 gen-ai-product-management/      Generative AI in Product Management: index.html, styles.css, app.js, trainer.js and
                                 course-data.json (all course content). Downloads (PDF, PPTX, MD, HTML, CSV, QR) are
                                 rebuilt with: python3 src/build-genai-pm-downloads.py (needs reportlab, python-pptx)
+prompt-packs/<slug>/            Prompt pack pages (index.html and <slug>.md), built from src/prompt-packs/ with:
+                                node src/build-prompt-packs.js
 src/
   shell.js                      Shared page skeleton (doctype, charset, viewport)
   hub.html                      Home page content
   build-hub.js                  Builds index.html
+  prompt-packs/<slug>.js        One prompt pack's prompts and text
+  build-prompt-packs.js         Builds prompt-packs/<slug>/ (reuses the home page styles, so rebuild after hub.html changes)
   gen-ai-fundamentals/
     course.js                   Course settings, setup page, planning prompt
     capstone.js                 Capstone project

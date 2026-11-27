@@ -1,0 +1,260 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Build a website with AI · AAA Academy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Ten copy-ready prompts that take a website from first plan to launch with an AI assistant, even if you don't write code.">
+<meta property="og:title" content="Build a website with AI: 10 prompts from idea to launch">
+<meta property="og:description" content="Ten copy-ready prompts that take a website from first plan to launch with an AI assistant, even if you don't write code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --surface-2:#eef1f5; --ink:#141a24; --muted:#586273; --line:#dce1e8;
+  --accent:#1f56c9; --accent-ink:#ffffff; --accent-soft:#e3ebfb; --signal:#b8661a; --signal-soft:#fbeedd;
+  --ok:#1b7f52; --ok-soft:#ddf2e7;
+  --f-display:"Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0e131b; --surface:#151c27; --surface-2:#1b2432; --ink:#e5e9f0; --muted:#9aa4b4; --line:#273244;
+  --accent:#6f9bff; --accent-ink:#0b1220; --accent-soft:#1c2a47; --signal:#f0a650; --signal-soft:#3a2a17;
+  --ok:#4fc58a; --ok-soft:#163327; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0e131b; --surface:#151c27; --surface-2:#1b2432; --ink:#e5e9f0; --muted:#9aa4b4; --line:#273244;
+  --accent:#6f9bff; --accent-ink:#0b1220; --accent-soft:#1c2a47; --signal:#f0a650; --signal-soft:#3a2a17;
+  --ok:#4fc58a; --ok-soft:#163327; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.65 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--f-display);line-height:1.2;text-wrap:balance;margin:0}
+p{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font:600 11.5px/1 var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.mark{width:30px;height:30px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:var(--accent-ink);font:700 12px var(--f-display);flex:none}
+.brand{font:700 17px var(--f-display)}
+.brand-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.theme-btn{margin-left:auto;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:5px 9px;font:inherit;font-size:13px;cursor:pointer}
+.hero{padding-block:48px 28px;display:flex;flex-direction:column;gap:14px;max-width:720px}
+.hero h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.02em}
+.hero p{font-size:17px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;padding-bottom:28px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:14px}
+.card .step{display:flex;align-items:center;gap:10px}
+.num{font:600 12px var(--f-mono);color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:3px 10px}
+.card h2{font-size:clamp(22px,3vw,28px);letter-spacing:-.01em}
+.card .one{font-size:16px;font-weight:500}
+.card .more{color:var(--muted)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.facts li{font-size:12.5px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--muted);background:var(--surface-2)}
+.go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;border-radius:9px;padding:10px 16px}
+.go:hover{filter:brightness(1.08)}
+.path{background:var(--signal-soft);border:1px solid color-mix(in srgb,var(--signal) 30%,transparent);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:6px;margin-bottom:28px}
+.path b{color:var(--signal)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;padding-bottom:56px}
+.how div{border-top:2px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:4px}
+.how h3{font-size:15px}
+.how p{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:20px calc(20px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--muted)}
+.comm-link{margin-left:auto;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.comm-link + .theme-btn{margin-left:0}
+.comm-link .cl-narrow{display:none}
+@media (max-width:480px){.comm-link .cl-wide{display:none}.comm-link .cl-narrow{display:inline}}
+.join{background:var(--ok-soft);border:1px solid color-mix(in srgb,var(--ok) 30%,transparent);border-radius:var(--r);padding:20px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-bottom:20px}
+.join .txt{flex:1 1 320px;display:flex;flex-direction:column;gap:4px}
+.join h2{font-size:20px;color:var(--ink)}
+.join p{color:var(--muted)}
+.wa-ic{width:16px;height:16px;flex:none;display:inline-block;vertical-align:-3px}
+.comm-link{display:inline-flex;align-items:center;gap:6px}
+.join .wa-big{width:44px;height:44px}
+.join .go{margin-top:0;align-self:center;background:#25D366;color:#06301b}
+.join .go .wa-ic{width:20px;height:20px}
+.foot-wa{display:inline-flex;align-items:center;gap:5px;vertical-align:bottom}
+footer a{color:var(--muted)}
+.packs-head{display:flex;flex-direction:column;gap:6px;padding-top:8px;margin-bottom:16px}
+.packs-head h2{font-size:clamp(22px,3vw,28px);letter-spacing:-.01em}
+.packs-head p{color:var(--muted)}
+.packs{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.packs .card h3{font-size:clamp(19px,2.6vw,22px)}
+
+.crumbs{padding-top:22px;font-size:13.5px}
+.crumbs a{text-decoration:none;font-weight:600}
+.pack-hero{padding-block:18px 22px;display:flex;flex-direction:column;gap:12px;max-width:760px}
+.pack-hero h1{font-size:clamp(28px,4.6vw,42px);letter-spacing:-.02em}
+.pack-hero p{font-size:17px;color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font:600 14px var(--f-body);border-radius:9px;padding:9px 14px;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:hover{filter:brightness(1.06)}
+.stages{list-style:none;margin:0 0 26px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.stages a{display:inline-flex;gap:6px;align-items:center;font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:4px 11px}
+.stages a b{font:600 11.5px var(--f-mono);color:var(--accent)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-bottom:30px}
+.howto div{border-top:2px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:4px}
+.howto h3{font-size:15px}
+.howto p{font-size:14px;color:var(--muted)}
+.prompts{display:flex;flex-direction:column;gap:16px;margin:0;padding:0;list-style:none}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:80px}
+.pcard .head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pcard h2{font-size:clamp(19px,2.6vw,22px)}
+.pcard .when{color:var(--muted);font-size:14.5px}
+.pcard .when b{color:var(--ink);font-weight:600}
+.ptext{position:relative;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:14px/1.7 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+mark.ph{background:var(--signal-soft);color:var(--signal);border-radius:4px;padding:0 3px;font-weight:600}
+.pcard .foot{display:flex;justify-content:flex-end}
+.copy{font-size:13px;padding:7px 12px}
+.copy[data-done]{color:var(--ok);border-color:var(--ok)}
+.check{background:var(--ok-soft);border:1px solid color-mix(in srgb,var(--ok) 30%,transparent);border-radius:var(--r);padding:20px 22px;margin:28px 0 20px;display:flex;flex-direction:column;gap:10px}
+.check h2{font-size:20px}
+.check ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.note{font-size:13.5px;color:var(--muted);margin-bottom:48px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:9px;font-size:14px;z-index:40}
+@media print{.top,.tools,.copy,.stages,footer,.crumbs{display:none!important}.pcard{break-inside:avoid}}
+</style>
+
+<header class="top"><div class="wrap">
+  <a href="../../" class="mark" style="text-decoration:none" aria-label="AAA Academy home">AAA</a>
+  <div style="min-width:0"><div class="brand">AAA Academy</div><div class="brand-sub">Prompt packs</div></div>
+  <a class="comm-link" href="https://chat.whatsapp.com/IA5P0yMb7c9AuLn22ND2t4" target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#25D366" d="M12 1.5a10.5 10.5 0 0 0-9.06 15.8L1.5 22.5l5.36-1.4A10.5 10.5 0 1 0 12 1.5z"/><path fill="#fff" transform="translate(6.6 6.6) scale(.45)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span class="cl-wide">Join the community</span><span class="cl-narrow">Community</span></a>
+  <button class="theme-btn" id="theme" type="button" aria-label="Switch light or dark theme">Theme</button>
+</div></header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../#prompt-packs">← All courses and prompt packs</a></nav>
+  <section class="pack-hero">
+    <span class="eyebrow">Prompt pack · 10 prompts</span>
+    <h1>Build a website with AI: 10 prompts from idea to launch</h1>
+    <p>Ten prompts, run in order, that take a website from first plan to launch with an AI assistant such as Claude or ChatGPT, even if you don't write code.</p>
+    <div class="tools">
+      <button class="btn primary" type="button" id="copy-all">Copy all 10 prompts</button>
+      <a class="btn" href="build-a-website.md" download>Download as Markdown ↓</a>
+      <button class="btn" type="button" onclick="window.print()">Print</button>
+    </div>
+  </section>
+
+  <ol class="stages" aria-label="Stages">
+    <li><a href="#p1"><b>01</b>Plan your website</a></li>
+    <li><a href="#p2"><b>02</b>Create the visual design</a></li>
+    <li><a href="#p3"><b>03</b>Write the website copy</a></li>
+    <li><a href="#p4"><b>04</b>Build the homepage</a></li>
+    <li><a href="#p5"><b>05</b>Build the remaining pages</a></li>
+    <li><a href="#p6"><b>06</b>Add working features</a></li>
+    <li><a href="#p7"><b>07</b>Perfect the mobile experience</a></li>
+    <li><a href="#p8"><b>08</b>Improve SEO and loading speed</a></li>
+    <li><a href="#p9"><b>09</b>Test and fix the website</a></li>
+    <li><a href="#p10"><b>10</b>Prepare for launch</a></li>
+  </ol>
+
+  <section class="howto" aria-label="How to use these prompts">
+    <div><h3>Run them in order</h3><p>Each prompt builds on the one before it: the plan, then the design, the copy, the pages, the features, and finally testing and launch.</p></div>
+    <div><h3>Stay in one conversation</h3><p>Keep the whole build in one chat or project, so the assistant can see the approved plan, design system and copy that later prompts refer to.</p></div>
+    <div><h3>Fill the [placeholders]</h3><p>Replace every highlighted <mark class="ph">[placeholder]</mark> with your own details before you send the prompt. Leave one in and the assistant has to guess.</p></div>
+    <div><h3>Review before you approve</h3><p>Read each result and ask for changes until it is right. &quot;Approved&quot; in the next prompt should mean you really approved it.</p></div>
+  </section>
+
+  <ol class="prompts">
+    <li class="pcard" id="p1">
+      <div class="head"><span class="num">01</span><h2>Plan your website</h2></div>
+      <p class="when"><b>When to use it:</b> Start here, before any design or code, to agree on pages, audience and scope.</p>
+      <pre class="ptext" id="t1">Act as a website strategist. Help me plan a website for <mark class="ph">[business/project]</mark> targeting <mark class="ph">[audience]</mark>. My goal is to <mark class="ph">[desired action]</mark>, and I need <mark class="ph">[key features]</mark>. Ask up to 5 essential questions, then create a clear blueprint covering pages, navigation, user journeys, and recommended technology. Keep the scope practical.</pre>
+      <div class="foot"><button class="btn copy" type="button" data-copy="t1">Copy prompt ⧉</button></div>
+    </li>
+    <li class="pcard" id="p2">
+      <div class="head"><span class="num">02</span><h2>Create the visual design</h2></div>
+      <p class="when"><b>When to use it:</b> Once the plan is approved, to fix the look and feel that every page will reuse.</p>
+      <pre class="ptext" id="t2">Design a visual system for our website based on the approved plan. My preferred style is <mark class="ph">[style]</mark>, with <mark class="ph">[brand colors]</mark>. Define the typography, colors, spacing, buttons, cards, and navigation. Show how the design should adapt to mobile and desktop. Create reusable design tokens for development.</pre>
+      <div class="foot"><button class="btn copy" type="button" data-copy="t2">Copy prompt ⧉</button></div>
+    </li>
+    <li class="pcard" id="p3">
+      <div class="head"><span class="num">03</span><h2>Write the website copy</h2></div>
+      <p class="when"><b>When to use it:</b> Before building pages, so every section has real words instead of filler text.</p>
+      <pre class="ptext" id="t3">Write the complete website copy using our approved plan. Include headlines, descriptions, benefits, CTAs, FAQs, and button labels. Match this brand voice: <mark class="ph">[tone]</mark>. Keep the language clear, persuasive, and specific. Avoid filler, repetition, and fabricated claims. Mark missing details with placeholders.</pre>
+      <div class="foot"><button class="btn copy" type="button" data-copy="t3">Copy prompt ⧉</button></div>
+    </li>
+    <li class="pcard" id="p4">
+      <div class="head"><span class="num">04</span><h2>Build the homepage</h2></div>
+      <p class="when"><b>When to use it:</b> When the plan, design and copy are ready, to build the first page and set up the project.</p>
+      <pre class="ptext" id="t4">Build the homepage using our approved plan, design system, and copy. Use <mark class="ph">[technology or recommend one]</mark>. Include navigation, hero section, content sections, CTAs, and footer. Make everything responsive, accessible, and reusable. Create the project files and ensure the code runs correctly.</pre>
+      <div class="foot"><button class="btn copy" type="button" data-copy="t4">Copy prompt ⧉</button></div>
+    </li>
+    <li class="pcard" id="p5">
+      <div class="head"><span class="num">05</span><h2>Build the remaining pages</h2></div>
+      <p class="when"><b>When to use it:</b> After the homepage works, to add every other page from the plan in the same style.</p>
+      <pre class="ptext" id="t5">Continue the existing project and build all remaining pages from our website plan. Reuse the established design system and shared components. Give each page its own relevant content and layout. Connect all navigation links, configure working routes, and include a custom 404 page. Preserve existing functionality.</pre>
+      <div class="foot"><button class="btn copy" type="button" data-copy="t5">Copy prompt ⧉</button></div>
+    </li>
+    <li class="pcard" id="p6">
+      <div class="head"><span class="num">06</span><h2>Add working features</h2></div>
+      <p class="when"><b>When to use it:</b> When the pages are in place, to make forms, bookings, sign-ups and other interactions actually work.</p>
+      <pre class="ptext" id="t6">Implement these features in our website: <mark class="ph">[list features]</mark>. Make every interaction functional, with proper validation, loading states, and success or error messages. Secure sensitive data, configure necessary integrations, and clearly identify anything that still requires external setup. Don't present unfinished demos as working features.</pre>
+      <div class="foot"><button class="btn copy" type="button" data-copy="t6">Copy prompt ⧉</button></div>
+    </li>
+    <li class="pcard" id="p7">
+      <div class="head"><span class="num">07</span><h2>Perfect the mobile experience</h2></div>
+      <p class="when"><b>When to use it:</b> Once everything works, to make every page comfortable on phones and tablets.</p>
+      <pre class="ptext" id="t7">Audit the website across mobile, tablet, and desktop. Fix overflowing content, broken menus, tiny text, awkward spacing, and difficult touch targets. Improve navigation, accessibility, and image positioning. Preserve the existing design while ensuring every page works smoothly on all screen sizes.</pre>
+      <div class="foot"><button class="btn copy" type="button" data-copy="t7">Copy prompt ⧉</button></div>
+    </li>
+    <li class="pcard" id="p8">
+      <div class="head"><span class="num">08</span><h2>Improve SEO and loading speed</h2></div>
+      <p class="when"><b>When to use it:</b> Before launch, so search engines can find the site and pages load quickly.</p>
+      <pre class="ptext" id="t8">Optimize the website for SEO and performance. Add page titles, meta descriptions, heading structure, image alt text, social metadata, sitemap, and robots.txt. Compress images, reduce unnecessary scripts, and improve loading times. Use accurate structured data and report any improvements that couldn't be tested.</pre>
+      <div class="foot"><button class="btn copy" type="button" data-copy="t8">Copy prompt ⧉</button></div>
+    </li>
+    <li class="pcard" id="p9">
+      <div class="head"><span class="num">09</span><h2>Test and fix the website</h2></div>
+      <p class="when"><b>When to use it:</b> Right before launch, as a full check that nothing is broken or left unfinished.</p>
+      <pre class="ptext" id="t9">Perform a complete website audit before launch. Test navigation, links, forms, buttons, page routes, responsiveness, and accessibility. Find and fix broken elements, missing assets, errors, and unfinished placeholders. Retest everything and provide a report of passed tests, remaining issues, and unverified functionality.</pre>
+      <div class="foot"><button class="btn copy" type="button" data-copy="t9">Copy prompt ⧉</button></div>
+    </li>
+    <li class="pcard" id="p10">
+      <div class="head"><span class="num">10</span><h2>Prepare for launch</h2></div>
+      <p class="when"><b>When to use it:</b> When the audit passes, to put the site online and learn how to update it later.</p>
+      <pre class="ptext" id="t10">Prepare the website for deployment using <mark class="ph">[hosting provider]</mark>. Check the production build and configuration. Guide me through hosting, domain connection, environment variables, and HTTPS. Explain how to update the website and restore previous versions. Identify remaining launch requirements and confirm whether the site is actually live.</pre>
+      <div class="foot"><button class="btn copy" type="button" data-copy="t10">Copy prompt ⧉</button></div>
+    </li>
+  </ol>
+
+  <section class="check" aria-label="Checkpoint">
+    <h2>Checkpoint: you're ready to launch when</h2>
+    <ul><li>You have a written plan with pages, navigation and user journeys that you approved.</li><li>Your site has a design system, real copy and every page from the plan, linked together.</li><li>Every feature works for real, or is clearly listed as still needing setup.</li><li>The site works on a phone, passes the pre-launch audit and is live at its own address.</li></ul>
+  </section>
+  <p class="note">These prompts work with any capable AI assistant. Nothing is sent from this page: copy a prompt, paste it into your assistant, and review what comes back before you use it.</p>
+</main>
+
+<footer><div class="wrap">AAA Academy, Applied Agentic AI. <a href="../../">All courses</a> · <a href="https://chat.whatsapp.com/IA5P0yMb7c9AuLn22ND2t4" target="_blank" rel="noopener" class="foot-wa"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#25D366" d="M12 1.5a10.5 10.5 0 0 0-9.06 15.8L1.5 22.5l5.36-1.4A10.5 10.5 0 1 0 12 1.5z"/><path fill="#fff" transform="translate(6.6 6.6) scale(.45)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Join our WhatsApp community</a>.</div></footer>
+
+<script>
+(function(){
+  var KEY = "aaa-academy-theme", root = document.documentElement;
+  function get(){ try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function set(v){ try { localStorage.setItem(KEY, v); } catch (e) {} }
+  var t = get(); if (t === "light" || t === "dark") root.setAttribute("data-theme", t);
+  document.getElementById("theme").addEventListener("click", function(){
+    var cur = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var next = cur === "dark" ? "light" : "dark"; root.setAttribute("data-theme", next); set(next);
+  });
+  function toast(msg){ var d = document.createElement("div"); d.className = "toast"; d.setAttribute("role", "status"); d.textContent = msg; document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 2200); }
+  function copy(text, done){
+    function fallback(){ var a = document.createElement("textarea"); a.value = text; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} a.remove(); ok ? done() : toast("Copy unavailable. Select the text and copy it manually."); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  }
+  document.querySelectorAll("[data-copy]").forEach(function(b){
+    b.addEventListener("click", function(){
+      copy(document.getElementById(b.dataset.copy).textContent, function(){
+        b.setAttribute("data-done", ""); b.textContent = "Copied ✓"; toast("Prompt copied. Fill the [placeholders], then paste it into your AI assistant.");
+        setTimeout(function(){ b.removeAttribute("data-done"); b.textContent = "Copy prompt ⧉"; }, 2000);
+      });
+    });
+  });
+  document.getElementById("copy-all").addEventListener("click", function(){
+    var all = Array.prototype.map.call(document.querySelectorAll(".pcard"), function(c, i){ return (i + 1) + ". " + c.querySelector("h2").textContent + "\n\n" + c.querySelector(".ptext").textContent; }).join("\n\n");
+    copy(all, function(){ toast("All prompts copied."); });
+  });
+})();
+</script>
+</body></html>
