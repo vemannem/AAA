@@ -1,0 +1,388 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Edit videos with CapCut in ChatGPT · AAA Academy AI tips</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Connect the CapCut plugin to ChatGPT, turn raw clips into a finished short video by describing it, and practise writing editing prompts that work.">
+<meta property="og:title" content="Edit videos by chatting: CapCut inside ChatGPT">
+<meta property="og:description" content="Connect the CapCut plugin to ChatGPT, turn raw clips into a finished short video by describing it, and practise writing editing prompts that work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --surface-2:#eef1f5; --ink:#141a24; --muted:#586273; --line:#dce1e8;
+  --accent:#1f56c9; --accent-ink:#ffffff; --accent-soft:#e3ebfb; --signal:#b8661a; --signal-soft:#fbeedd;
+  --ok:#1b7f52; --ok-soft:#ddf2e7;
+  --f-display:"Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0e131b; --surface:#151c27; --surface-2:#1b2432; --ink:#e5e9f0; --muted:#9aa4b4; --line:#273244;
+  --accent:#6f9bff; --accent-ink:#0b1220; --accent-soft:#1c2a47; --signal:#f0a650; --signal-soft:#3a2a17;
+  --ok:#4fc58a; --ok-soft:#163327; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0e131b; --surface:#151c27; --surface-2:#1b2432; --ink:#e5e9f0; --muted:#9aa4b4; --line:#273244;
+  --accent:#6f9bff; --accent-ink:#0b1220; --accent-soft:#1c2a47; --signal:#f0a650; --signal-soft:#3a2a17;
+  --ok:#4fc58a; --ok-soft:#163327; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.65 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--f-display);line-height:1.2;text-wrap:balance;margin:0}
+p{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font:600 11.5px/1 var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.mark{width:30px;height:30px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:var(--accent-ink);font:700 12px var(--f-display);flex:none}
+.brand{font:700 17px var(--f-display)}
+.brand-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.theme-btn{margin-left:auto;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:5px 9px;font:inherit;font-size:13px;cursor:pointer}
+.hero{padding-block:48px 28px;display:flex;flex-direction:column;gap:14px;max-width:720px}
+.hero h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.02em}
+.hero p{font-size:17px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;padding-bottom:28px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:14px}
+.card .step{display:flex;align-items:center;gap:10px}
+.num{font:600 12px var(--f-mono);color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:3px 10px}
+.card h2{font-size:clamp(22px,3vw,28px);letter-spacing:-.01em}
+.card .one{font-size:16px;font-weight:500}
+.card .more{color:var(--muted)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.facts li{font-size:12.5px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--muted);background:var(--surface-2)}
+.go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;border-radius:9px;padding:10px 16px}
+.go:hover{filter:brightness(1.08)}
+.path{background:var(--signal-soft);border:1px solid color-mix(in srgb,var(--signal) 30%,transparent);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:6px;margin-bottom:28px}
+.path b{color:var(--signal)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;padding-bottom:56px}
+.how div{border-top:2px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:4px}
+.how h3{font-size:15px}
+.how p{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:20px calc(20px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--muted)}
+.comm-link{margin-left:auto;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.comm-link + .theme-btn{margin-left:0}
+.comm-link .cl-narrow{display:none}
+@media (max-width:480px){.comm-link .cl-wide{display:none}.comm-link .cl-narrow{display:inline}}
+.join{background:var(--ok-soft);border:1px solid color-mix(in srgb,var(--ok) 30%,transparent);border-radius:var(--r);padding:20px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-bottom:20px}
+.join .txt{flex:1 1 320px;display:flex;flex-direction:column;gap:4px}
+.join h2{font-size:20px;color:var(--ink)}
+.join p{color:var(--muted)}
+.wa-ic{width:16px;height:16px;flex:none;display:inline-block;vertical-align:-3px}
+.comm-link{display:inline-flex;align-items:center;gap:6px}
+.join .wa-big{width:44px;height:44px}
+.join .go{margin-top:0;align-self:center;background:#25D366;color:#06301b}
+.join .go .wa-ic{width:20px;height:20px}
+.foot-wa{display:inline-flex;align-items:center;gap:5px;vertical-align:bottom}
+footer a{color:var(--muted)}
+.packs-head{display:flex;flex-direction:column;gap:6px;padding-top:8px;margin-bottom:16px}
+.packs-head h2{font-size:clamp(22px,3vw,28px);letter-spacing:-.01em}
+.packs-head p{color:var(--muted)}
+.packs{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.packs .card h3{font-size:clamp(19px,2.6vw,22px)}
+
+.crumbs{padding-top:22px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.crumbs a{text-decoration:none;font-weight:600}
+.tip-hero{padding-block:18px 22px;display:flex;flex-direction:column;gap:12px;max-width:760px}
+.tip-hero h1{font-size:clamp(28px,4.6vw,42px);letter-spacing:-.02em}
+.tip-hero p{font-size:17px;color:var(--muted)}
+.toc{list-style:none;margin:0 0 30px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.toc a{display:inline-flex;gap:6px;align-items:center;font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:4px 11px}
+.toc a b{font:600 11.5px var(--f-mono);color:var(--accent)}
+.sec{display:flex;flex-direction:column;gap:14px;margin-bottom:38px;scroll-margin-top:80px}
+.sec > h2{font-size:clamp(21px,3vw,26px);letter-spacing:-.01em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sec > .lead{color:var(--muted);max-width:760px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.panel ul,.panel ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.cols > div{border-top:2px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:4px}
+.cols h3{font-size:15px}
+.cols p{font-size:14px;color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.steps li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start}
+.steps .num{grid-row:span 2;margin-top:2px}
+.steps h3{font-size:17px}
+.steps p{color:var(--muted)}
+.fix{background:var(--signal-soft);border:1px solid color-mix(in srgb,var(--signal) 30%,transparent);border-radius:var(--r);padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.fix h2{font-size:20px}
+.fix dl{margin:0;display:grid;gap:10px}
+.fix dt{font-weight:600}
+.fix dd{margin:0;color:var(--ink)}
+.prompts{display:flex;flex-direction:column;gap:16px;margin:0;padding:0;list-style:none}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.pcard .head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pcard h3{font-size:clamp(18px,2.4vw,20px)}
+.pcard .when{color:var(--muted);font-size:14.5px}
+.pcard .when b{color:var(--ink);font-weight:600}
+.ptext{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:14px/1.7 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+mark.ph{background:var(--signal-soft);color:var(--signal);border-radius:4px;padding:0 3px;font-weight:600}
+.pcard .foot{display:flex;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font:600 14px var(--f-body);border-radius:9px;padding:9px 14px;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:hover{filter:brightness(1.06)}
+.copy{font-size:13px;padding:7px 12px}
+.copy[data-done]{color:var(--ok);border-color:var(--ok)}
+.prog{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar{flex:1 1 160px;height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+.prog span{font-size:13.5px;color:var(--muted)}
+.ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ticks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.ticks input{width:18px;height:18px;margin-top:3px;accent-color:var(--ok);flex:none}
+.ticks input:checked + span{color:var(--muted);text-decoration:line-through}
+.stretch{background:var(--accent-soft);border-radius:10px;padding:12px 14px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.q h3{font-size:16px;font-family:var(--f-body);font-weight:600}
+.q .opts{display:flex;flex-direction:column;gap:8px}
+.q button.opt{text-align:left;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:9px;padding:10px 12px;font:inherit;cursor:pointer}
+.q button.opt:disabled{cursor:default}
+.q button.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.q button.opt.wrong{border-color:var(--signal);background:var(--signal-soft)}
+.q .why{font-size:14px;color:var(--muted)}
+.score{font-weight:600}
+.checked{background:var(--ok-soft);border:1px solid color-mix(in srgb,var(--ok) 30%,transparent);border-radius:var(--r);padding:20px 22px;margin-bottom:48px;display:flex;flex-direction:column;gap:10px}
+.checked h2{font-size:20px}
+.checked ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.checked a{overflow-wrap:anywhere}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:9px;font-size:14px;z-index:40}
+.tiplist{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.tiplist .card h2{font-size:clamp(19px,2.6vw,22px)}
+@media print{.top,.copy,.toc,footer,.crumbs,.toast{display:none!important}.pcard,.q,.steps li{break-inside:avoid}}
+</style>
+
+<header class="top"><div class="wrap">
+  <a href="../../" class="mark" style="text-decoration:none" aria-label="AAA Academy home">AAA</a>
+  <div style="min-width:0"><div class="brand">AAA Academy</div><div class="brand-sub">AI tips</div></div>
+  <a class="comm-link" href="https://chat.whatsapp.com/IA5P0yMb7c9AuLn22ND2t4" target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#25D366" d="M12 1.5a10.5 10.5 0 0 0-9.06 15.8L1.5 22.5l5.36-1.4A10.5 10.5 0 1 0 12 1.5z"/><path fill="#fff" transform="translate(6.6 6.6) scale(.45)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span class="cl-wide">Join the community</span><span class="cl-narrow">Community</span></a>
+  <button class="theme-btn" id="theme" type="button" aria-label="Switch light or dark theme">Theme</button>
+</div></header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">← All AI tips</a><a href="../../">AAA Academy home</a></nav>
+  <section class="tip-hero">
+    <span class="eyebrow">AI tip · Video · about 45 minutes</span>
+    <h1>Edit videos by chatting: CapCut inside ChatGPT</h1>
+    <p>Connect CapCut to ChatGPT, attach your raw clips and describe the video you want. CapCut plans the edit, builds a first cut with captions, transitions and music, and you refine it in plain words before you export.</p>
+    <ul class="facts"><li>About 45 minutes</li><li>No editing skills needed</li><li>Hands-on practice</li><li>5-question self-check</li><li>Checked November 27, 2026</li></ul>
+  </section>
+
+  <ol class="toc" aria-label="On this page">
+    <li><a href="#build"><b>01</b>What you'll build</a></li>
+    <li><a href="#before"><b>02</b>Before you start</a></li>
+    <li><a href="#setup"><b>03</b>Set it up</a></li>
+    <li><a href="#checked-facts"><b>04</b>Checked and corrected</a></li>
+    <li><a href="#prompts"><b>05</b>Prompts</a></li>
+    <li><a href="#practice"><b>06</b>Practice</a></li>
+    <li><a href="#problems"><b>07</b>Problems and fixes</a></li>
+    <li><a href="#privacy"><b>08</b>Privacy and limits</a></li>
+    <li><a href="#self-check"><b>09</b>Self-check</a></li>
+  </ol>
+
+  <section class="sec" id="build">
+    <h2><span class="num">01</span>What you'll build</h2>
+    <div class="panel"><ul><li>A 30-second vertical (9:16) video made from 4 to 6 of your own phone clips</li><li>Captions, background music and tight pacing, done by describing them rather than editing by hand</li><li>A reusable style prompt you can paste at the start of every future edit</li></ul></div>
+  </section>
+
+  <section class="sec" id="before">
+    <h2><span class="num">02</span>Before you start</h2>
+    <div class="cols"><div><h3>A ChatGPT account</h3><p>Use the ChatGPT desktop app if you can. CapCut says it gets the most features there (captions, generating media and editing the draft further). Web and mobile can build a rough cut from your clips.</p></div><div><h3>A CapCut account</h3><p>You sign in to CapCut once to connect it. Some CapCut features need a subscription, credits or both, and new users may be offered a 7-day trial. Both vary by region and account.</p></div><div><h3>Plugin access</h3><p>CapCut lists its Plugins route as US only. OpenAI says whether you can install a plugin depends on your plan, workspace, role and region. On a work account, your admin may have plugins turned off.</p></div><div><h3>Your own clips</h3><p>4 to 6 short clips (10 to 20 seconds each) that you filmed yourself. You do not need CapCut Desktop installed: the draft opens in CapCut's editor when you want to fine-tune it.</p></div></div>
+  </section>
+
+  <section class="sec" id="setup">
+    <h2><span class="num">03</span>Set it up in 6 steps</h2>
+    <ol class="steps">
+      <li><span class="num">1</span><h3>Open Plugins in ChatGPT</h3><p>Open ChatGPT and sign in. Select Plugins in the sidebar (CapCut's guide describes it as Customize, then Plugins). This works on web, desktop and mobile.</p></li>
+      <li><span class="num">2</span><h3>Find CapCut</h3><p>Search the plugin directory for CapCut and open its listing. Check that the publisher is CapCut before you install anything.</p></li>
+      <li><span class="num">3</span><h3>Install and connect</h3><p>Select Install plugin, then Connect, and sign in to your CapCut account when asked, to authorise it. You only do this once.</p></li>
+      <li><span class="num">4</span><h3>Start a chat and attach your clips</h3><p>Open a new chat and attach your clips first. Then call CapCut: type @CapCut, select + and enter its name, or select Plugins in the message box and choose CapCut.</p></li>
+      <li><span class="num">5</span><h3>Describe the video</h3><p>Say how long it should be, the shape (9:16 vertical or 16:9), which moments to keep, what to cut, the captions and the music. CapCut replies with an edit plan and then a first cut.</p></li>
+      <li><span class="num">6</span><h3>Review, refine, export</h3><p>Watch the preview and ask for changes in plain words, one or two at a time. When it's right, download it, or open the draft in CapCut to adjust the timeline and export from the editor.</p></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="checked-facts">
+    <div class="fix">
+      <h2>Checked and corrected</h2>
+      <p>Setup steps for this workflow get shared widely, and some of the common versions are wrong. Here is what CapCut's and OpenAI's own pages say.</p>
+      <dl><div><dt>&quot;Install CapCut Desktop first&quot;</dt><dd>Not needed. Neither CapCut's nor OpenAI's guide lists it. The edit runs through the plugin, and you finish in CapCut's editor if you want to.</dd></div><div><dt>&quot;Switch ChatGPT to Work mode&quot;</dt><dd>Not required. OpenAI's plugin guide says plugins are found under Plugins in the sidebar and called with @ or the Plugins menu in an ordinary chat.</dd></div><div><dt>&quot;Install it from a shared short link&quot;</dt><dd>Don't. Install from ChatGPT's own Plugins directory, or start from CapCut's official ChatGPT page on capcut.com. A shortened link hides where it really goes.</dd></div><div><dt>&quot;Save your editing style as a Skill&quot;</dt><dd>Possible on some plans only. CapCut says you can turn your style into a reusable Skill, but OpenAI says personal Skills are generally available on Business, Enterprise, Healthcare and Edu plans. On other plans, keep the style prompt from this page and paste it each time.</dd></div></dl>
+    </div>
+  </section>
+
+  <section class="sec" id="prompts">
+    <h2><span class="num">05</span>Prompts that work</h2>
+    <p class="lead">A good editing prompt covers six things. Use them as a checklist before you send.</p>
+    <div class="cols"><div><h3>Goal</h3><p>What the video is for: a product review, a reel, a tutorial, a recap.</p></div><div><h3>Length and shape</h3><p>&quot;30 seconds, vertical 9:16&quot; or &quot;60 seconds, 16:9&quot;.</p></div><div><h3>Keep and cut</h3><p>The moments that must stay, and what to remove: long pauses, false starts, shaky shots.</p></div><div><h3>Captions</h3><p>Language, style, and how to spell any names or brands.</p></div><div><h3>Sound</h3><p>Music mood and volume, and whether your voice must stay clear.</p></div><div><h3>Feel</h3><p>Pace and tone: calm, upbeat, punchy, professional.</p></div></div>
+    <p class="lead">Copy a prompt, replace each highlighted <mark class="ph">[placeholder]</mark>, attach your clips, then send.</p>
+    <ol class="prompts">
+      <li class="pcard">
+        <div class="head"><span class="num">01</span><h3>Starter: short vertical video</h3></div>
+        <p class="when"><b>Use it for:</b> Your first edit. It covers length, shape, cuts, captions and music in one go.</p>
+        <pre class="ptext" id="t1">@CapCut Make a 30-second vertical video (9:16) from these clips. Open with the strongest shot, keep <mark class="ph">[key moments]</mark>, and cut long pauses and false starts. Add English captions and quiet background music that doesn't cover my voice. Show me the edit plan before you build the first cut.</pre>
+        <div class="foot"><button class="btn copy" type="button" data-copy="t1">Copy prompt ⧉</button></div>
+      </li>
+      <li class="pcard">
+        <div class="head"><span class="num">02</span><h3>Product review</h3></div>
+        <p class="when"><b>Use it for:</b> Showing off something you use or sell.</p>
+        <pre class="ptext" id="t2">@CapCut Turn these clips into a 60-second product review of <mark class="ph">[product]</mark>. Order it as: hook (what it is, in one line), 3 features with a close-up for each, then my verdict. Remove pauses and repeated takes, add captions that highlight the key words, use smooth, simple transitions and upbeat background music at low volume. Spell the product name exactly as <mark class="ph">[Product Name]</mark>.</pre>
+        <div class="foot"><button class="btn copy" type="button" data-copy="t2">Copy prompt ⧉</button></div>
+      </li>
+      <li class="pcard">
+        <div class="head"><span class="num">03</span><h3>Social reel cut to the beat</h3></div>
+        <p class="when"><b>Use it for:</b> Fast, music-led clips for Reels, Shorts or TikTok.</p>
+        <pre class="ptext" id="t3">@CapCut Make a 20-second vertical reel from these clips for <mark class="ph">[platform]</mark>. Cut on the beat of an energetic track, keep each shot under 2 seconds, start with the most eye-catching moment, and end on <mark class="ph">[final shot]</mark>. Add a 3-word title at the start and no other text.</pre>
+        <div class="foot"><button class="btn copy" type="button" data-copy="t3">Copy prompt ⧉</button></div>
+      </li>
+      <li class="pcard">
+        <div class="head"><span class="num">04</span><h3>How-to tutorial</h3></div>
+        <p class="when"><b>Use it for:</b> Teaching a process step by step, like a recipe or a software task.</p>
+        <pre class="ptext" id="t4">@CapCut Edit these clips into a 45-second how-to video on <mark class="ph">[task]</mark>. Keep the steps in order and label each one on screen (&quot;Step 1: ...&quot;). Remove waiting time and mistakes, keep my voice clear, add English captions, and use calm background music. End with a 3-second recap of all the steps.</pre>
+        <div class="foot"><button class="btn copy" type="button" data-copy="t4">Copy prompt ⧉</button></div>
+      </li>
+      <li class="pcard">
+        <div class="head"><span class="num">05</span><h3>Refine the first cut</h3></div>
+        <p class="when"><b>Use it for:</b> After the first cut. Send one or two of these at a time, not all at once.</p>
+        <pre class="ptext" id="t5">Keep everything else the same, and:
+- tighten the pacing in the middle section; nothing should feel slow
+- make the captions larger, two lines at most, and highlight <mark class="ph">[key words]</mark>
+- lower the music under my voice and fade it out at the end
+- replace the opening shot with <mark class="ph">[clip or moment]</mark>
+- make a 15-second version for a teaser</pre>
+        <div class="foot"><button class="btn copy" type="button" data-copy="t5">Copy prompt ⧉</button></div>
+      </li>
+      <li class="pcard">
+        <div class="head"><span class="num">06</span><h3>Your reusable style</h3></div>
+        <p class="when"><b>Use it for:</b> Fill it in once, save it in your notes, and paste it at the start of every edit so you never explain your style twice.</p>
+        <pre class="ptext" id="t6">My editing style for every video:
+- Format: <mark class="ph">[9:16 vertical / 16:9]</mark>
+- Pace: <mark class="ph">[calm / upbeat / punchy]</mark>; no shot longer than <mark class="ph">[x]</mark> seconds
+- Captions: <mark class="ph">[language]</mark>, <mark class="ph">[font style]</mark>, two lines at most, key words highlighted
+- Music: <mark class="ph">[mood]</mark>, always quieter than my voice
+- Transitions: <mark class="ph">[simple cuts / smooth fades]</mark>; no flashy effects
+- Always cut long pauses, filler words and false starts
+- Brand names spelled: <mark class="ph">[Name 1]</mark>, <mark class="ph">[Name 2]</mark></pre>
+        <div class="foot"><button class="btn copy" type="button" data-copy="t6">Copy prompt ⧉</button></div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="sec" id="practice">
+    <h2><span class="num">06</span>Practice: a 30-second &quot;my desk setup&quot; video</h2>
+    <p class="lead">Film 5 short clips on your phone, 10 to 20 seconds each: one wide shot of your desk, three close-ups of things you use every day, and one clip of you saying in a sentence what you use the desk for. Then edit it entirely by chatting.</p>
+    <div class="panel"><ol><li>Install and connect the CapCut plugin, using the steps above.</li><li>Attach all 5 clips, then send the starter prompt with your key moments filled in.</li><li>Read the edit plan before the cut is built. Ask for one change if anything is missing.</li><li>Watch the first cut and send two refinements, one at a time.</li><li>Fill in the reusable style prompt and keep it somewhere you can copy from.</li><li>Export the final version, or open it in CapCut's editor and export from there.</li></ol></div>
+    <div class="panel">
+      <h3>Checkpoint: you're done when</h3>
+      <div class="prog"><div class="bar" aria-hidden="true"><i id="bar"></i></div><span id="prog-txt" aria-live="polite">0 of 8 done</span></div>
+      <ul class="ticks"><li><label><input type="checkbox" data-tick="0"><span>The CapCut plugin is installed and connected to my CapCut account</span></label></li><li><label><input type="checkbox" data-tick="1"><span>The first cut is between 25 and 35 seconds, in 9:16</span></label></li><li><label><input type="checkbox" data-tick="2"><span>Long pauses and false starts are gone</span></label></li><li><label><input type="checkbox" data-tick="3"><span>Captions are readable and every name is spelled correctly</span></label></li><li><label><input type="checkbox" data-tick="4"><span>The music never covers my voice</span></label></li><li><label><input type="checkbox" data-tick="5"><span>I sent at least two refinements and saw them applied</span></label></li><li><label><input type="checkbox" data-tick="6"><span>My style prompt is filled in and saved</span></label></li><li><label><input type="checkbox" data-tick="7"><span>The final video is downloaded or exported</span></label></li></ul>
+      <p class="stretch">Stretch goal: ask for a 16:9 version of the same video for YouTube, then compare the two. What did CapCut change apart from the shape?</p>
+    </div>
+  </section>
+
+  <section class="sec" id="problems">
+    <h2><span class="num">07</span>Common problems and fixes</h2>
+    <div class="cols"><div><h3>CapCut doesn't show up in Plugins</h3><p>CapCut lists that route as US only, and OpenAI says plugin access depends on plan, workspace, role and region. Update the ChatGPT app, and on a work account ask your admin whether plugins are allowed.</p></div><div><h3>ChatGPT answers without using CapCut</h3><p>Call it directly: type @CapCut at the start of your message, or choose CapCut from Plugins in the message box.</p></div><div><h3>A feature you expected is missing</h3><p>Captions, generating media and editing the draft further are listed for the ChatGPT desktop app. On web or mobile you may only get a rough cut. Switch to the desktop app.</p></div><div><h3>It asks you to pay or use credits</h3><p>Some CapCut features need a subscription, credits or both. Check what your CapCut plan includes before a long session.</p></div><div><h3>Captions misspell names</h3><p>Put the exact spelling in the prompt (&quot;spell it as [Name]&quot;) and ask it to fix the captions only.</p></div><div><h3>Uploads are slow or fail</h3><p>Attach fewer, shorter clips. Trim the obvious waste on your phone before you upload.</p></div><div><h3>The cut feels generic</h3><p>Your prompt is probably too vague. Run it through the six-part formula: goal, length and shape, keep and cut, captions, sound, feel.</p></div></div>
+  </section>
+
+  <section class="sec" id="privacy">
+    <h2><span class="num">08</span>Privacy and limits</h2>
+    <div class="panel"><ul><li>The clips you attach go to ChatGPT and to CapCut so they can do the edit, so both companies' privacy policies apply. OpenAI explains what is shared with connected apps in its help article on connected apps in ChatGPT.</li><li>Only upload footage you own or have permission to use. Ask before you include other people's faces or voices, and never upload children, screens with private data or anything confidential from work.</li><li>Check that the music is cleared for where you post, especially for business or paid content.</li><li>Watch the whole video before you post it. AI captions can mishear words and names.</li><li>You can disconnect CapCut from ChatGPT when you're done. Plugin names and menus change often, so if a step looks different, check CapCut's and OpenAI's own pages linked below.</li></ul></div>
+  </section>
+
+  <section class="sec" id="self-check">
+    <h2><span class="num">09</span>Self-check</h2>
+    <p class="lead">5 quick questions. Pick an answer to see why. <span class="score" id="score" aria-live="polite"></span></p>
+    <div class="q" data-q="0" data-answer="1">
+      <h3>1. Where do you install the CapCut plugin?</h3>
+      <div class="opts"><button class="opt" type="button" data-opt="0">From a short link someone shared</button><button class="opt" type="button" data-opt="1">Plugins in the ChatGPT sidebar</button><button class="opt" type="button" data-opt="2">Inside CapCut Desktop's settings</button><button class="opt" type="button" data-opt="3">ChatGPT's Work mode menu</button></div>
+      <p class="why" hidden>OpenAI's guide puts plugins under Plugins in the sidebar on web, desktop and mobile. A shortened link hides where it goes, and neither CapCut Desktop nor Work mode is part of the setup.</p>
+    </div>
+    <div class="q" data-q="1" data-answer="1">
+      <h3>2. You attached your clips. What is the most reliable way to make ChatGPT use CapCut?</h3>
+      <div class="opts"><button class="opt" type="button" data-opt="0">Say &quot;please edit this&quot;</button><button class="opt" type="button" data-opt="1">Type @CapCut or choose it from Plugins in the message box</button><button class="opt" type="button" data-opt="2">Upload the clips twice</button><button class="opt" type="button" data-opt="3">Restart the app</button></div>
+      <p class="why" hidden>ChatGPT can pick an installed plugin by itself, but calling it with @CapCut or the Plugins menu makes sure it's used.</p>
+    </div>
+    <div class="q" data-q="2" data-answer="2">
+      <h3>3. Which prompt will get the best first cut?</h3>
+      <div class="opts"><button class="opt" type="button" data-opt="0">&quot;Make my video better&quot;</button><button class="opt" type="button" data-opt="1">&quot;Edit these clips, make it nice&quot;</button><button class="opt" type="button" data-opt="2">&quot;30 seconds, 9:16, open with the close-up, cut pauses, English captions, quiet music&quot;</button><button class="opt" type="button" data-opt="3">&quot;Use lots of effects and transitions&quot;</button></div>
+      <p class="why" hidden>It covers length and shape, what to keep and cut, captions and sound. The vague prompts leave CapCut to guess.</p>
+    </div>
+    <div class="q" data-q="3" data-answer="1">
+      <h3>4. Your first cut is close, but the middle drags and the music is too loud. What should you send?</h3>
+      <div class="opts"><button class="opt" type="button" data-opt="0">The whole original prompt again</button><button class="opt" type="button" data-opt="1">One message with both fixes, telling it to keep everything else the same</button><button class="opt" type="button" data-opt="2">Ten changes at once</button><button class="opt" type="button" data-opt="3">Nothing; start a new chat</button></div>
+      <p class="why" hidden>Small, specific follow-ups that say what to keep work best. Starting over throws away the work, and many changes at once are harder to check.</p>
+    </div>
+    <div class="q" data-q="4" data-answer="2">
+      <h3>5. Which clip should you NOT upload?</h3>
+      <div class="opts"><button class="opt" type="button" data-opt="0">Your own desk close-ups</button><button class="opt" type="button" data-opt="1">A clip of you talking</button><button class="opt" type="button" data-opt="2">A screen recording showing a colleague's private messages</button><button class="opt" type="button" data-opt="3">A wide shot of your room</button></div>
+      <p class="why" hidden>Uploaded clips go to ChatGPT and CapCut. Never upload private or confidential information, or other people without their permission.</p>
+    </div>
+    <div><button class="btn" type="button" id="quiz-reset">Try the questions again</button></div>
+  </section>
+
+  <section class="checked" aria-label="Sources">
+    <h2>How we checked this tip</h2>
+    <p>Every setup step was checked against these official pages on November 27, 2026. Menus and plan rules change, so if a step looks different for you, these pages have the latest.</p>
+    <ul><li><a href="https://www.capcut.com/mcp/chatgpt" target="_blank" rel="noopener">CapCut: Video editing in ChatGPT with CapCut</a></li><li><a href="https://www.capcut.com/resource/how-to-use-capcut-in-chatgpt" target="_blank" rel="noopener">CapCut: ChatGPT video editing with CapCut, step-by-step guide</a></li><li><a href="https://help.openai.com/en/articles/20001256-plugins-in-chatgpt" target="_blank" rel="noopener">OpenAI Help Center: Plugins in ChatGPT</a></li></ul>
+  </section>
+</main>
+
+<footer><div class="wrap">AAA Academy, Applied Agentic AI. <a href="../../">All courses</a> · <a href="../../ai-tips/">All AI tips</a> · <a href="https://chat.whatsapp.com/IA5P0yMb7c9AuLn22ND2t4" target="_blank" rel="noopener" class="foot-wa"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#25D366" d="M12 1.5a10.5 10.5 0 0 0-9.06 15.8L1.5 22.5l5.36-1.4A10.5 10.5 0 1 0 12 1.5z"/><path fill="#fff" transform="translate(6.6 6.6) scale(.45)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Join our WhatsApp community</a>.</div></footer>
+
+<script>
+(function(){
+  var KEY = "aaa-academy-theme", root = document.documentElement;
+  function get(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
+  var t = get(KEY); if (t === "light" || t === "dark") root.setAttribute("data-theme", t);
+  document.getElementById("theme").addEventListener("click", function(){
+    var cur = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var next = cur === "dark" ? "light" : "dark"; root.setAttribute("data-theme", next); set(KEY, next);
+  });
+  var TKEY = "aaa-tip-capcut-video-editing-ticks";
+  function toast(msg){ var d = document.createElement("div"); d.className = "toast"; d.setAttribute("role", "status"); d.textContent = msg; document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 2200); }
+  function copy(text, done){
+    function fallback(){ var a = document.createElement("textarea"); a.value = text; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} a.remove(); ok ? done() : toast("Copy unavailable. Select the text and copy it manually."); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  }
+  document.querySelectorAll("[data-copy]").forEach(function(b){
+    b.addEventListener("click", function(){
+      copy(document.getElementById(b.dataset.copy).textContent, function(){
+        b.setAttribute("data-done", ""); b.textContent = "Copied ✓"; toast("Prompt copied. Fill the [placeholders] before you send it.");
+        setTimeout(function(){ b.removeAttribute("data-done"); b.textContent = "Copy prompt ⧉"; }, 2000);
+      });
+    });
+  });
+  var boxes = document.querySelectorAll("[data-tick]"), saved = [];
+  try { saved = JSON.parse(get(TKEY) || "[]"); } catch (e) { saved = []; }
+  function render(){
+    var done = 0; boxes.forEach(function(b){ if (b.checked) done++; });
+    document.getElementById("bar").style.width = (100 * done / boxes.length) + "%";
+    document.getElementById("prog-txt").textContent = done === boxes.length ? "All " + done + " done. Nice work!" : done + " of " + boxes.length + " done";
+  }
+  boxes.forEach(function(b){
+    b.checked = saved.indexOf(+b.dataset.tick) > -1;
+    b.addEventListener("change", function(){
+      var on = []; boxes.forEach(function(x){ if (x.checked) on.push(+x.dataset.tick); }); set(TKEY, JSON.stringify(on)); render();
+    });
+  });
+  render();
+  var qs = document.querySelectorAll(".q"), right = 0, answered = 0;
+  function score(){ document.getElementById("score").textContent = answered ? right + " of " + answered + " correct so far" + (answered === qs.length ? "." : "") : ""; }
+  qs.forEach(function(q){
+    var ans = +q.dataset.answer, opts = q.querySelectorAll(".opt");
+    opts.forEach(function(o){
+      o.addEventListener("click", function(){
+        var pick = +o.dataset.opt;
+        opts.forEach(function(x){ x.disabled = true; if (+x.dataset.opt === ans) x.classList.add("right"); });
+        if (pick !== ans) o.classList.add("wrong"); else right++;
+        answered++; q.querySelector(".why").hidden = false; score();
+      });
+    });
+  });
+  document.getElementById("quiz-reset").addEventListener("click", function(){
+    right = 0; answered = 0;
+    qs.forEach(function(q){ q.querySelectorAll(".opt").forEach(function(x){ x.disabled = false; x.classList.remove("right", "wrong"); }); q.querySelector(".why").hidden = true; });
+    score();
+  });
+})();
+</script>
+</body></html>
