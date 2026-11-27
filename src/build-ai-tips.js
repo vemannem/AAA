@@ -40,7 +40,7 @@ const extraStyle = `
 .steps h3{font-size:17px}
 .steps p{color:var(--muted)}
 .fix{background:var(--signal-soft);border:1px solid color-mix(in srgb,var(--signal) 30%,transparent);border-radius:var(--r);padding:20px 22px;display:flex;flex-direction:column;gap:12px}
-.fix h2{font-size:20px}
+.fix h2{font-size:20px;display:flex;align-items:center;gap:10px}
 .fix dl{margin:0;display:grid;gap:10px}
 .fix dt{font-weight:600}
 .fix dd{margin:0;color:var(--ink)}
@@ -158,7 +158,7 @@ ${header("AI tips", "../../")}
 
   <section class="sec" id="checked-facts">
     <div class="fix">
-      <h2>Checked and corrected</h2>
+      <h2><span class="num">04</span>Checked and corrected</h2>
       <p>Setup steps for this workflow get shared widely, and some of the common versions are wrong. Here is what CapCut's and OpenAI's own pages say.</p>
       <dl>${p.corrections.map(([c, d]) => `<div><dt>${esc(c)}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl>
     </div>
