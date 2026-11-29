@@ -12,7 +12,7 @@ function topbar(sub, home, current) {
   <a href="${home}" class="mark" style="text-decoration:none" aria-label="AAA Academy home">AAA</a>
   <div style="min-width:0"><div class="brand">AAA Academy</div><div class="brand-sub">${esc(sub)}</div></div>
   <a class="nav-link" href="/prompts-and-tips/"${current ? ' aria-current="page"' : ""}><span class="nl-wide">Prompts &amp; tips</span><span class="nl-narrow">Prompts</span></a>
-  <a class="comm-link" href="${WA_URL}" target="_blank" rel="noopener">${waIcon}<span class="cl-wide">Join the community</span><span class="cl-narrow">Community</span></a>
+  <a class="comm-link" href="${WA_URL}" target="_blank" rel="noopener" aria-label="Join the AAA Academy community on WhatsApp">${waIcon}<span class="cl-wide">Join the community</span><span class="cl-narrow">Community</span></a>
   <button class="theme-btn" id="theme" type="button" aria-label="Switch light or dark theme"><span class="tb-wide">Theme</span><span class="tb-narrow" aria-hidden="true">◐</span></button>
 </div></header>`;
 }
