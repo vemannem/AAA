@@ -4,6 +4,14 @@ module.exports = {
   slug: "build-a-website",
   title: "Build a website with AI: 10 prompts from idea to launch",
   short: "Build a website with AI",
+  added: "2026-11-27",
+  // Card on the home page and the Prompts & tips page
+  card: {
+    title: "Build a website with AI: from idea to launch",
+    blurb: "Plan, design, write, build, test and launch a complete website with an AI assistant, one prompt per stage.",
+    eyebrow: "No code needed",
+    facts: ["Plan to launch", "Works with Claude or ChatGPT", "Copy or download"]
+  },
   description: "Ten copy-ready prompts that take a website from first plan to launch with an AI assistant, even if you don't write code.",
   intro: "Ten prompts, run in order, that take a website from first plan to launch with an AI assistant such as Claude or ChatGPT, even if you don't write code.",
   howTo: [

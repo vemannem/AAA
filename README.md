@@ -11,6 +11,7 @@ Self-paced, week-by-week AI courses. Every lesson has a diagram, a runnable demo
 | `/shipgrade-ai/` | ShipGrade AI: taking AI from a notebook demo to a production-grade system. Capstone: HelpDesk Pilot | 6 weeks |
 | `/gen-ai-product-management/` | Generative AI in Product Management: AI-assisted product decisions for PMs and product owners, with a worked business case, LMS prototype, practice labs, 28 prompts and spoken trainer notes. Capstone: portfolio review | 6 modules (about 4½ hours) |
 | `/ai-tips/capcut-video-editing/` | AI tip: edit videos by chatting with the CapCut plugin in ChatGPT, with checked setup steps, prompts, a practice checklist and a self-check. Listed on the home page under AI tips and at `/ai-tips/` | 1 tip |
+| `/prompts-and-tips/` | Prompts & tips: one page, linked from the top bar of every page, that collects quick one-off prompts (with copy buttons and a Markdown download), every prompt pack and every AI tip, newest first | |
 | `/prompt-packs/build-a-website/` | Prompt pack: Build a website with AI, 10 prompts from idea to launch, listed on the home page under Prompt packs (with a Markdown download) | 10 prompts |
 
 ## Repository layout
@@ -24,10 +25,14 @@ gen-ai-product-management/      Generative AI in Product Management: index.html,
                                 rebuilt with: python3 src/build-genai-pm-downloads.py (needs reportlab, python-pptx)
 ai-tips/<slug>/                 AI tip pages, plus ai-tips/index.html listing them, built from src/ai-tips/ with:
                                 node src/build-ai-tips.js
+prompts-and-tips/               Prompts & tips page (index.html, quick-prompts.md), built with: node src/build-prompts-and-tips.js
 prompt-packs/<slug>/            Prompt pack pages (index.html and <slug>.md), built from src/prompt-packs/ with:
                                 node src/build-prompt-packs.js
 src/
   shell.js                      Shared page skeleton (doctype, charset, viewport)
+  topbar.js                     Shared top bar (with the Prompts & tips menu link) for pack, tip and Prompts & tips pages
+  prompts-and-tips/quick-prompts.js  Quick prompts, newest first: add new ones at the top
+  build-prompts-and-tips.js     Builds prompts-and-tips/ from the quick prompts, every pack and every tip
   hub.html                      Home page content
   build-hub.js                  Builds index.html
   ai-tips/<slug>.js             One AI tip's text, prompts, checklist, quiz and sources
@@ -99,3 +104,15 @@ Every push to `main` then redeploys the site, and every other branch or pull req
 - Lesson downloads (.zip with the Colab notebook plus demo and lab scripts) are generated in the browser; nothing is uploaded anywhere.
 - LLM labs call the Claude API when `ANTHROPIC_API_KEY` is set and fall back to an offline stub when it isn't.
 - Progress lives in each learner's browser. Clearing site data, or switching browser or device, starts them from zero.
+
+## Prompts & tips
+
+Every page's top bar links to `/prompts-and-tips/`. To add a quick prompt, put it at the top of `src/prompts-and-tips/quick-prompts.js`. To add a prompt pack or AI tip, add its data file as before (give it an `added: "YYYY-MM-DD"` date). Then rebuild:
+
+```
+node src/build-prompt-packs.js
+node src/build-ai-tips.js
+node src/build-prompts-and-tips.js
+```
+
+The course pages (`gen-ai-fundamentals`, `shipgrade-ai`, `gen-ai-product-management`) carry the same "Prompts & tips" link in their own top bars.

@@ -3,6 +3,7 @@
 // Styles, header and footer are taken from src/hub.html so the pages match the home page.
 const fs = require("fs"), path = require("path");
 const shell = require("./shell.js");
+const { topbar } = require("./topbar.js");
 const root = path.join(__dirname, "..");
 const hub = fs.readFileSync(path.join(__dirname, "hub.html"), "utf8");
 const hubStyle = hub.match(/<style>([\s\S]*?)<\/style>/)[1];
@@ -15,7 +16,7 @@ const marked = s => esc(s).replace(/\[([^\]]+)\]/g, '<mark class="ph">[$1]</mark
 const pad = n => String(n).padStart(2, "0");
 
 const extraStyle = `
-.crumbs{padding-top:22px;font-size:13.5px}
+.crumbs{padding-top:22px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px 14px}
 .crumbs a{text-decoration:none;font-weight:600}
 .pack-hero{padding-block:18px 22px;display:flex;flex-direction:column;gap:12px;max-width:760px}
 .pack-hero h1{font-size:clamp(28px,4.6vw,42px);letter-spacing:-.02em}
@@ -73,15 +74,10 @@ function page(p) {
 ${fonts}
 <style>${hubStyle}${extraStyle}</style>
 
-<header class="top"><div class="wrap">
-  <a href="../../" class="mark" style="text-decoration:none" aria-label="AAA Academy home">AAA</a>
-  <div style="min-width:0"><div class="brand">AAA Academy</div><div class="brand-sub">Prompt packs</div></div>
-  <a class="comm-link" href="${WA_URL}" target="_blank" rel="noopener">${waIcon}<span class="cl-wide">Join the community</span><span class="cl-narrow">Community</span></a>
-  <button class="theme-btn" id="theme" type="button" aria-label="Switch light or dark theme">Theme</button>
-</div></header>
+${topbar("Prompt packs", "../../")}
 
 <main class="wrap">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../#prompt-packs">← All courses and prompt packs</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/prompts-and-tips/#prompt-packs">← All prompts and tips</a><a href="../../">AAA Academy home</a></nav>
   <section class="pack-hero">
     <span class="eyebrow">Prompt pack · ${p.prompts.length} prompts</span>
     <h1>${esc(p.title)}</h1>
@@ -117,7 +113,7 @@ ${fonts}
   <p class="note">These prompts work with any capable AI assistant. Nothing is sent from this page: copy a prompt, paste it into your assistant, and review what comes back before you use it.</p>
 </main>
 
-<footer><div class="wrap">AAA Academy, Applied Agentic AI. <a href="../../">All courses</a> · <a href="${WA_URL}" target="_blank" rel="noopener" class="foot-wa">${waIcon}Join our WhatsApp community</a>.</div></footer>
+<footer><div class="wrap">AAA Academy, Applied Agentic AI. <a href="../../">All courses</a> · <a href="/prompts-and-tips/">Prompts &amp; tips</a> · <a href="${WA_URL}" target="_blank" rel="noopener" class="foot-wa">${waIcon}Join our WhatsApp community</a>.</div></footer>
 
 <script>
 (function(){

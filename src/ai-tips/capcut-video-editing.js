@@ -11,6 +11,7 @@ module.exports = {
   description: "Connect the CapCut plugin to ChatGPT, turn raw clips into a finished short video by describing it, and practise writing editing prompts that work.",
   intro: "Connect CapCut to ChatGPT, attach your raw clips and describe the video you want. CapCut plans the edit, builds a first cut with captions, transitions and music, and you refine it in plain words before you export.",
   checked: "November 27, 2026",
+  added: "2026-11-27",
   facts: ["About 45 minutes", "No editing skills needed", "Hands-on practice", "5-question self-check"],
 
   build: [

@@ -80,8 +80,16 @@ footer a{color:var(--muted)}
 .packs-head p{color:var(--muted)}
 .packs{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .packs .card h3{font-size:clamp(19px,2.6vw,22px)}
+.nav-link{margin-left:auto;display:inline-flex;align-items:center;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap;color:var(--ink);border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:5px 10px}
+.nav-link:hover{border-color:var(--accent);color:var(--accent)}
+.nav-link[aria-current="page"]{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.nav-link + .comm-link{margin-left:0}
+.nav-link .nl-narrow,.theme-btn .tb-narrow{display:none}
+.top .brand{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:480px){.nav-link .nl-wide{display:none}.nav-link .nl-narrow{display:inline}.top .wrap{gap:9px}.theme-btn .tb-wide{display:none}.theme-btn .tb-narrow{display:inline}}
+@media (max-width:380px){.top .brand-sub{display:none}.top .brand{font-size:15px}}
 
-.crumbs{padding-top:22px;font-size:13.5px}
+.crumbs{padding-top:22px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px 14px}
 .crumbs a{text-decoration:none;font-weight:600}
 .pack-hero{padding-block:18px 22px;display:flex;flex-direction:column;gap:12px;max-width:760px}
 .pack-hero h1{font-size:clamp(28px,4.6vw,42px);letter-spacing:-.02em}
@@ -119,12 +127,13 @@ mark.ph{background:var(--signal-soft);color:var(--signal);border-radius:4px;padd
 <header class="top"><div class="wrap">
   <a href="../../" class="mark" style="text-decoration:none" aria-label="AAA Academy home">AAA</a>
   <div style="min-width:0"><div class="brand">AAA Academy</div><div class="brand-sub">Prompt packs</div></div>
+  <a class="nav-link" href="/prompts-and-tips/"><span class="nl-wide">Prompts &amp; tips</span><span class="nl-narrow">Prompts</span></a>
   <a class="comm-link" href="https://chat.whatsapp.com/IA5P0yMb7c9AuLn22ND2t4" target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#25D366" d="M12 1.5a10.5 10.5 0 0 0-9.06 15.8L1.5 22.5l5.36-1.4A10.5 10.5 0 1 0 12 1.5z"/><path fill="#fff" transform="translate(6.6 6.6) scale(.45)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span class="cl-wide">Join the community</span><span class="cl-narrow">Community</span></a>
-  <button class="theme-btn" id="theme" type="button" aria-label="Switch light or dark theme">Theme</button>
+  <button class="theme-btn" id="theme" type="button" aria-label="Switch light or dark theme"><span class="tb-wide">Theme</span><span class="tb-narrow" aria-hidden="true">◐</span></button>
 </div></header>
 
 <main class="wrap">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../#prompt-packs">← All courses and prompt packs</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/prompts-and-tips/#prompt-packs">← All prompts and tips</a><a href="../../">AAA Academy home</a></nav>
   <section class="pack-hero">
     <span class="eyebrow">Prompt pack · 10 prompts</span>
     <h1>Build a website with AI: 10 prompts from idea to launch</h1>
@@ -226,7 +235,7 @@ mark.ph{background:var(--signal-soft);color:var(--signal);border-radius:4px;padd
   <p class="note">These prompts work with any capable AI assistant. Nothing is sent from this page: copy a prompt, paste it into your assistant, and review what comes back before you use it.</p>
 </main>
 
-<footer><div class="wrap">AAA Academy, Applied Agentic AI. <a href="../../">All courses</a> · <a href="https://chat.whatsapp.com/IA5P0yMb7c9AuLn22ND2t4" target="_blank" rel="noopener" class="foot-wa"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#25D366" d="M12 1.5a10.5 10.5 0 0 0-9.06 15.8L1.5 22.5l5.36-1.4A10.5 10.5 0 1 0 12 1.5z"/><path fill="#fff" transform="translate(6.6 6.6) scale(.45)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Join our WhatsApp community</a>.</div></footer>
+<footer><div class="wrap">AAA Academy, Applied Agentic AI. <a href="../../">All courses</a> · <a href="/prompts-and-tips/">Prompts &amp; tips</a> · <a href="https://chat.whatsapp.com/IA5P0yMb7c9AuLn22ND2t4" target="_blank" rel="noopener" class="foot-wa"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#25D366" d="M12 1.5a10.5 10.5 0 0 0-9.06 15.8L1.5 22.5l5.36-1.4A10.5 10.5 0 1 0 12 1.5z"/><path fill="#fff" transform="translate(6.6 6.6) scale(.45)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Join our WhatsApp community</a>.</div></footer>
 
 <script>
 (function(){

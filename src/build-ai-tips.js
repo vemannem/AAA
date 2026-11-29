@@ -5,6 +5,7 @@
 // AI tips section in src/hub.html and run node src/build-hub.js.
 const fs = require("fs"), path = require("path");
 const shell = require("./shell.js");
+const { topbar } = require("./topbar.js");
 const root = path.join(__dirname, "..");
 const hub = fs.readFileSync(path.join(__dirname, "hub.html"), "utf8");
 const hubStyle = hub.match(/<style>([\s\S]*?)<\/style>/)[1];
@@ -90,16 +91,11 @@ function header(sub, home) {
   return `${fonts}
 <style>${hubStyle}${extraStyle}</style>
 
-<header class="top"><div class="wrap">
-  <a href="${home}" class="mark" style="text-decoration:none" aria-label="AAA Academy home">AAA</a>
-  <div style="min-width:0"><div class="brand">AAA Academy</div><div class="brand-sub">${esc(sub)}</div></div>
-  <a class="comm-link" href="${WA_URL}" target="_blank" rel="noopener">${waIcon}<span class="cl-wide">Join the community</span><span class="cl-narrow">Community</span></a>
-  <button class="theme-btn" id="theme" type="button" aria-label="Switch light or dark theme">Theme</button>
-</div></header>`;
+${topbar(sub, home)}`;
 }
 
 function footer(home) {
-  return `<footer><div class="wrap">AAA Academy, Applied Agentic AI. <a href="${home}">All courses</a> · <a href="${home}ai-tips/">All AI tips</a> · <a href="${WA_URL}" target="_blank" rel="noopener" class="foot-wa">${waIcon}Join our WhatsApp community</a>.</div></footer>`;
+  return `<footer><div class="wrap">AAA Academy, Applied Agentic AI. <a href="${home}">All courses</a> · <a href="/prompts-and-tips/">Prompts &amp; tips</a> · <a href="${home}ai-tips/">All AI tips</a> · <a href="${WA_URL}" target="_blank" rel="noopener" class="foot-wa">${waIcon}Join our WhatsApp community</a>.</div></footer>`;
 }
 
 const themeScript = `
