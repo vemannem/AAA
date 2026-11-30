@@ -2,6 +2,16 @@
 
 Copy a prompt, replace each [placeholder] with your own details, and paste it into Claude, ChatGPT or any AI assistant.
 
+## Resume Builder
+
+**When to use it:** Upload your resume and a job listing. Get back the version that actually lands interviews.
+
+```text
+[upload your resume and paste the job description] Act as the recruiter hiring for this role. Score my resume out of 100, list the keywords it's missing, name the 3 things that would make you reject it in 10 seconds, then rewrite the whole thing tailored to this exact job. Be brutal.
+```
+
+**Good to know:** Take your phone number, home address and email off the resume before you upload it. Check the rewrite line by line and keep only what is true about you: AI can add skills, titles or numbers you never had.
+
 ## Ask a client for a testimonial
 
 **When to use it:** After you finish a project or deliver a result for a client, when you'd like a short testimonial for your website, portfolio or LinkedIn profile.
