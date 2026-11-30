@@ -2,6 +2,16 @@
 
 Copy a prompt, replace each [placeholder] with your own details, and paste it into Claude, ChatGPT or any AI assistant.
 
+## Competitor Analyzer
+
+**When to use it:** Paste any competitor's page and get their full strategy handed to you.
+
+```text
+Here's my competitor's website: [paste URL]. Break down their entire strategy. What they sell, how they position it, their pricing, what's working, their weak spots, and how I could beat them. Give me the full breakdown like a $5,000 consultant would.
+```
+
+**Good to know:** Some assistants can't open links. If yours says so or answers vaguely, paste the page's text instead. Treat what it says about pricing and results as a starting point and check it on their site yourself, since pages change and AI can guess.
+
 ## Resume Builder
 
 **When to use it:** Upload your resume and a job listing. Get back the version that actually lands interviews.

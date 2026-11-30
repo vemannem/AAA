@@ -5,6 +5,15 @@
 // [square brackets] become highlighted placeholders), note (optional "Good to know" line).
 module.exports = [
   {
+    slug: "competitor-analyzer",
+    added: "2026-11-30",
+    title: "Competitor Analyzer",
+    tag: "Business and marketing",
+    when: "Paste any competitor's page and get their full strategy handed to you.",
+    text: "Here's my competitor's website: [paste URL]. Break down their entire strategy. What they sell, how they position it, their pricing, what's working, their weak spots, and how I could beat them. Give me the full breakdown like a $5,000 consultant would.",
+    note: "Some assistants can't open links. If yours says so or answers vaguely, paste the page's text instead. Treat what it says about pricing and results as a starting point and check it on their site yourself, since pages change and AI can guess."
+  },
+  {
     slug: "resume-builder",
     added: "2026-11-30",
     title: "Resume Builder",
